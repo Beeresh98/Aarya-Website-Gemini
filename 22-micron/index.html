@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>REINLAND 22 µ Silage Wrap Film | More Bales a Roll | Aarya Plastopet</title>
+<title>REINLAND 22 µ Silage Wrap Film | Aarya Plastopet</title>
 <meta name="description" content="REINLAND 22 µ silage wrap film: same roll weight, more metres, 6 more bales a roll. Work out your saving and get a quote on WhatsApp.">
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon_io/favicon-32x32.png">
@@ -546,7 +546,7 @@
       <div class="dd">
         <button type="button" aria-haspopup="true">Stretch film <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
         <div class="dd-panel">
-          <a href="/india/stretch-film.html"><b>Stretch film, India</b><span>GST billing, delivery across South India</span></a>
+          <a href="/india/stretch-film.html"><b>Stretch film, India</b><span>GST billing, delivery to seven states</span></a>
           <a href="/export/stretch-film.html"><b>Stretch film, export</b><span>FOB / CIF, 20 ft and 40 ft containers</span></a>
         </div>
       </div>
@@ -1263,7 +1263,7 @@ function renderTestimonials() {
   const t = COPY[lang], wasHidden = sec.hidden;
   sec.hidden = false;
   $('#track').innerHTML = testimonials.map((x, i) => `<article class="tcard" data-reveal style="--rd:${Math.min(i, 4) * .07}s">
-      ${x.photo ? `<img src="${esc(x.photo)}" alt="" loading="lazy">` : ''}
+      ${x.photo ? `<img src="${esc(x.photo)}" alt="Customer photo from ${esc(x.name)}${x.place ? `, ${esc(x.place)}` : ''}" loading="lazy">` : ''}
       <div class="tb"><q>${esc(x.quote)}</q><div class="who"><b>${esc(x.name)}</b><span>${esc(x.place)}${x.balesPerDay ? ` · <span class="num" style="display:inline;margin:0">${IN(x.balesPerDay)}</span> ${esc(t.tPerDay)}` : ''}</span></div></div>
     </article>`).join('');
   $('#track').querySelectorAll('[data-reveal]').forEach(e => wasHidden ? io.observe(e) : e.classList.add('in'));
