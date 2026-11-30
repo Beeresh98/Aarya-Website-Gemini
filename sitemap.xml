@@ -1,62 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-
-<url>
-  <loc>https://www.aaryaplastopet.com/</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>https://www.aaryaplastopet.com/india/</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.90</priority>
-</url>
-<url>
-  <loc>https://www.aaryaplastopet.com/export/</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.90</priority>
-</url>
-<url>
-  <loc>https://www.aaryaplastopet.com/india/stretch-film.html</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.aaryaplastopet.com/india/silage-film.html</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.aaryaplastopet.com/export/stretch-film.html</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://www.aaryaplastopet.com/export/silage-film.html</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-
-
-<url>
-  <loc>https://www.aaryaplastopet.com/about.html</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.70</priority>
-</url>
-<url>
-  <loc>https://www.aaryaplastopet.com/privacy-policy.html</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.30</priority>
-</url>
-<url>
-  <loc>https://www.aaryaplastopet.com/22-micron/</loc>
-  <lastmod>2026-11-11T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.aaryaplastopet.com/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>1.00</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/india/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/export/</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/india/stretch-film.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/india/silage-film.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/export/stretch-film.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/export/silage-film.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/22-micron/</loc>
+    <lastmod>2026-11-11</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/about.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.70</priority>
+  </url>
+  <url>
+    <loc>https://www.aaryaplastopet.com/privacy-policy.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.30</priority>
+  </url>
 </urlset>

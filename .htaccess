@@ -1,13 +1,11 @@
 
 RewriteEngine On
 
-# 1. Force HTTPS
-RewriteCond %{HTTPS} off
-RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-# 2. Force www
-RewriteCond %{HTTP_HOST} !^www\. [NC]
-RewriteRule ^(.*)$ https://www.%{HTTP_HOST}/$1 [L,R=301]
+# 1-2. One canonical host: any http:// or non-www request goes straight to
+#      https://www.aaryaplastopet.com/ in a single 301 (path and query string kept).
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.aaryaplastopet\.com$ [NC]
+RewriteRule ^(.*)$ https://www.aaryaplastopet.com/$1 [L,R=301]
 
 # 3. Redirect Redundant Pages to India/Domestic Versions (Default)
 RewriteRule ^stretch-film\.html$ /india/stretch-film.html [L,R=301]
@@ -28,6 +26,7 @@ ErrorDocument 404 /404.html
 RedirectMatch 404 ^/\.git
 RedirectMatch 404 ^/(index_backup[^/]*\.html|implementation_plan\.md|smart_silage_film_calculator_app\.jsx|website.gemini.code\.txt|site-audit-[^/]*\.pdf)$
 RedirectMatch 404 ^/silage-preview(/|$)
+RedirectMatch 404 ^/tools(/|$)
 
 # 7. Security headers (safe for every folder, including /22-micron/ and the staff app)
 <IfModule mod_headers.c>
