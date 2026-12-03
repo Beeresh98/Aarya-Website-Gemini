@@ -1,0 +1,50 @@
+{
+  "name": "Aarya Plastopet",
+  "url": "https://www.aaryaplastopet.com/",
+  "description": "Manufacturer and exporter of LLDPE stretch film and REINLAND silage wrap film, and supplier of 50 kg silage bags, based in Machenahalli, Bhadravathi, Shimoga district, Karnataka, India.",
+  "brands": [
+    "REINLAND"
+  ],
+  "products": [
+    {
+      "name": "REINLAND silage film",
+      "url": "https://www.aaryaplastopet.com/india/silage-film.html",
+      "price": "₹165 per kg; ₹177 per kg in Tamil Nadu"
+    },
+    {
+      "name": "Stretch film",
+      "url": "https://www.aaryaplastopet.com/india/stretch-film.html",
+      "price": "from ₹140 per kg"
+    },
+    {
+      "name": "50 kg silage bag, 180 micron",
+      "url": "https://www.aaryaplastopet.com/india/silage-bag.html",
+      "price": "₹50 per bag, packets of 100"
+    },
+    {
+      "name": "Export stretch film and silage wrap",
+      "url": "https://www.aaryaplastopet.com/export/",
+      "price": "stretch film from ₹140 per kg; full container loads, FOB or CIF"
+    }
+  ],
+  "areaServed": [
+    "Karnataka",
+    "Tamil Nadu",
+    "Kerala",
+    "Andhra Pradesh",
+    "Telangana",
+    "Maharashtra",
+    "Madhya Pradesh",
+    "Export: North America and Europe"
+  ],
+  "contact": {
+    "phone": "+91 74836 43028",
+    "alternatePhone": "+91 70198 93744",
+    "email": "info@aaryaplastopet.com",
+    "whatsapp": "https://wa.me/917483643028",
+    "hours": "Monday to Saturday, 9 am to 5 pm"
+  },
+  "address": "Plot No 61/P \"B\", 1st Cross, Industrial Area Road, Machenahalli, Bhadravathi, Karnataka 577222, India",
+  "llms": "https://www.aaryaplastopet.com/llms.txt",
+  "updated": "2026-12-03"
+}

@@ -2,9 +2,22 @@
 
 > Aarya Plastopet is a manufacturer and exporter of LLDPE stretch film and REINLAND silage wrap film, and a supplier of 50 kg silage bags, based at the Machenahalli Production Unit, Bhadravathi, Shimoga district, Karnataka, India. It sells to businesses and farmers across India (with GST invoices) and exports full container loads (FOB / CIF).
 
-Prices are not published because they depend on size, quantity and delivery location; buyers request a quote.
+## Prices (India, December 2026)
+
+- Stretch film: from ₹140 per kg. The final price depends on width, thickness and quantity.
+- REINLAND silage film: ₹165 per kg in Karnataka, Kerala, Andhra Pradesh, Telangana and Maharashtra; ₹177 per kg in Tamil Nadu. In Madhya Pradesh, ask Gopal Battad at Power Enterprises, Nagpur (+91 94031 15543).
+- 50 kg silage bags (180 micron): ₹50 per bag, in packets of 100 bags (₹5,000). Minimum one packet. Same price in every state.
+- Export stretch film: from ₹140 per kg, by full container load, FOB or CIF.
+
+## Silage film facts
+
+- Most silage balers in India run two widths together on one machine: 250 mm (25 µm) and 500 mm (20 µm). We supply both.
+- A 60 kg silage bale takes about 300 g of film: about 70% from the 250 mm film and 30% from the 500 mm film.
+
+## Contact
 
 - Sales WhatsApp / phone: +91 74836 43028
+- Alternate phone: +91 70198 93744
 - Hours: Monday to Saturday, 9 am to 5 pm. Closed Sunday.
 - Email: info@aaryaplastopet.com
 - Factory: Plot No 61/P "B", 1st Cross, Industrial Area Road, Machenahalli, Bhadravathi, Shimoga district, Karnataka 577222, India
@@ -32,7 +45,7 @@ Prices are not published because they depend on size, quantity and delivery loca
 
 ## Blog
 
-Practical silage guides written by named Aarya Plastopet staff. [Blog home](https://www.aaryaplastopet.com/blog/)
+Practical silage guides written by named Aarya Plastopet staff. [Blog home](https://www.aaryaplastopet.com/blog/) · [RSS feed](https://www.aaryaplastopet.com/blog/feed.xml)
 
 - [Silage bag vs bale silage: why baled silage wins](https://www.aaryaplastopet.com/blog/silage-bag-vs-bale-silage.html): Silage bags and baled silage cost about the same per kilo. Here is why baled silage, wrapped with stretch film on a baler, keeps better, saves labour and is easier to sell. By Srinivasa B B, CEO, Aarya Plastopet.
 - [50 kg silage bag price in India: what you really pay](https://www.aaryaplastopet.com/blog/50-kg-silage-bag-price.html): Our 50 kg silage bag costs ₹50, 180 micron thick, in packets of 100. Here is what that means per kilo of silage, how many bags you need, and how to make them last. By Beeresh Srinivasa, Manager, Aarya Plastopet.
@@ -63,3 +76,7 @@ Practical silage guides written by named Aarya Plastopet staff. [Blog home](http
 - [YouTube](https://www.youtube.com/@AARYAPLASTOPET): company channel
 - [Instagram](https://www.instagram.com/reinland_silage_wrap/): REINLAND silage wrap
 - [IndiaMART](https://www.indiamart.com/aarya-plastopet/): product listings and enquiries
+
+## Optional
+
+- [Full text of the main pages and blog (llms-full.txt)](https://www.aaryaplastopet.com/llms-full.txt)

@@ -1,0 +1,14 @@
+# AI usage for www.aaryaplastopet.com (Aarya Plastopet)
+# AI search, answer and training crawlers are welcome on all public pages.
+User-agent: *
+Allow: /
+Disallow: /silage-preview/
+
+# Site summary for AI tools
+llms: https://www.aaryaplastopet.com/llms.txt
+llms-full: https://www.aaryaplastopet.com/llms-full.txt
+summary: https://www.aaryaplastopet.com/ai/summary.json
+faq: https://www.aaryaplastopet.com/ai/faq.json
+service: https://www.aaryaplastopet.com/ai/service.json
+sitemap: https://www.aaryaplastopet.com/sitemap.xml
+contact: info@aaryaplastopet.com
