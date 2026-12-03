@@ -39,7 +39,10 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["Organization", "LocalBusiness"],
+      "@type": [
+        "Organization",
+        "LocalBusiness"
+      ],
       "name": "Aarya Plastopet",
       "url": "https://www.aaryaplastopet.com/",
       "logo": "https://www.aaryaplastopet.com/assets/img/aarya-logo.png",
@@ -102,35 +105,13 @@
         {
           "@type": "Offer",
           "itemOffered": {
-            "@type": "Product",
-            "name": "Stretch Film",
-            "description": "Industrial grade LLDPE stretch film for pallet wrapping and packaging.",
-            "brand": {
-              "@type": "Brand",
-              "name": "Aarya Plastopet"
-            },
-            "manufacturer": {
-              "@type": "Organization",
-              "name": "Aarya Plastopet"
-            },
-            "url": "https://www.aaryaplastopet.com/india/stretch-film.html"
+            "@id": "https://www.aaryaplastopet.com/india/stretch-film.html#product"
           }
         },
         {
           "@type": "Offer",
           "itemOffered": {
-            "@type": "Product",
-            "name": "Silage Film",
-            "description": "Agricultural silage wrap film for preserving fodder and crops.",
-            "brand": {
-              "@type": "Brand",
-              "name": "REINLAND"
-            },
-            "manufacturer": {
-              "@type": "Organization",
-              "name": "Aarya Plastopet"
-            },
-            "url": "https://www.aaryaplastopet.com/india/silage-film.html"
+            "@id": "https://www.aaryaplastopet.com/india/silage-film.html#product"
           }
         }
       ],
@@ -209,7 +190,18 @@
       },
       "inLanguage": "en"
     },
-    {"@type": "WebPage", "@id": "https://www.aaryaplastopet.com/#webpage", "url": "https://www.aaryaplastopet.com/", "isPartOf": {"@id": "https://www.aaryaplastopet.com/#website"}, "about": {"@id": "https://www.aaryaplastopet.com/#org"}, "dateModified": "2026-12-03"}
+    {
+      "@type": "WebPage",
+      "@id": "https://www.aaryaplastopet.com/#webpage",
+      "url": "https://www.aaryaplastopet.com/",
+      "isPartOf": {
+        "@id": "https://www.aaryaplastopet.com/#website"
+      },
+      "about": {
+        "@id": "https://www.aaryaplastopet.com/#org"
+      },
+      "dateModified": "2026-12-03"
+    }
   ]
 }
 </script>
