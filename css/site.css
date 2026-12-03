@@ -660,3 +660,4 @@ section.block{padding-top:120px}
 .copy .regs + .wrap{padding-top:10px}
 .ftr-links p{max-width:340px}
 
+.ftr-links .social{display:flex;gap:10px;margin-top:20px}.ftr-links .social a{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #D3DAE3;background:#fff;color:var(--navy);transition:background .2s,color .2s,border-color .2s,transform .2s}.ftr-links .social a:hover{background:var(--navy);border-color:var(--navy);color:#fff;text-decoration:none;transform:translateY(-2px)}.ftr-links .social svg{width:18px;height:18px}
