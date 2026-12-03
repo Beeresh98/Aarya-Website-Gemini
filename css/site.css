@@ -160,7 +160,7 @@ h3{font-size:22px;letter-spacing:-.02em;line-height:1.15}
   :root{--gut:40px;--hdr:76px}
   .brand img{width:40px;height:40px}
   .brand b{font-size:18px}
-  .ftr-links{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+  .ftr-links{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}.ftr-links:has(> :nth-child(5)){grid-template-columns:1.3fr 1fr 1.1fr 1.2fr 1fr;gap:32px}
   .ftr-links > :first-child{grid-column:auto}
   .stripe .ftr-brand img{height:56px}
   .stripe .ftr-brand b{font-size:21px}
@@ -661,3 +661,75 @@ section.block{padding-top:120px}
 .ftr-links p{max-width:340px}
 
 .ftr-links .social{display:flex;gap:10px;margin-top:20px}.ftr-links .social a{display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid #D3DAE3;background:#fff;color:var(--navy);transition:background .2s,color .2s,border-color .2s,transform .2s}.ftr-links .social a:hover{background:var(--navy);border-color:var(--navy);color:#fff;text-decoration:none;transform:translateY(-2px)}.ftr-links .social svg{width:18px;height:18px}
+
+/* ---------- linked India map (state pages): plain labels and a small card on hover / tap ---------- */
+.st-links .mc-map{position:relative}
+.st-links .map-link{cursor:pointer}
+.st-links .map .pl,.st-links .map .stop.hot .pl{transform:none}
+.st-links .map .code{font-size:12.5px;font-weight:700;letter-spacing:.08em;fill:var(--navy);stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.st-links .map .stop.hot .code{fill:var(--blue)}
+.st-links .map .lead{stroke:#B9C0CA;stroke-width:1}
+.map-tip{position:absolute;z-index:3;width:230px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(19,42,64,.45);transform:translate(-50%,calc(-100% - 14px));opacity:0;transition:opacity .2s ease;pointer-events:none}
+.map-tip.on{opacity:1;pointer-events:auto}
+.map-tip b{display:block;font-size:15px;font-weight:800;color:var(--navy)}
+.map-tip span{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--ink-2)}
+.map-tip a{display:inline-flex;margin-top:8px;font-size:13px;font-weight:700;color:var(--blue);text-decoration:none}
+.map-tip a:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- calm export map (home page) ---------- */
+.map-calm .map .mv{display:none}
+.map-calm .map .pl,.map-calm .map .stop.hot .pl{transform:none}
+.map-calm .map .code{font-size:15px;font-weight:700;letter-spacing:.02em;fill:var(--navy);stroke:#fff;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.map-calm .map .lead{stroke:#B9C0CA;stroke-width:1.2}
+
+/* linked map: zoom into the state, tilted, before opening its page */
+.st-links .mc-map{perspective:1000px}
+.st-links .map{transition:transform .75s cubic-bezier(.6,0,.25,1),opacity .55s .2s ease}
+.st-links.zoom-out .map{transform:rotateX(32deg) scale(3.4);opacity:0}
+.st-links.zoom-out .map-tip{opacity:0}
+
+/* contact: details sit in a card as tall as the form (contact-card) */
+.contact>div:first-child{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 24px;display:flex;flex-direction:column}
+.contact>div:first-child .c-list{margin-top:26px}
+.contact>div:first-child .c-list>:last-child{border-bottom:0}
+@media (min-width:1024px){.contact{align-items:stretch}.contact>div:first-child{padding:36px}}
+
+/* home: silage bag strip under the two film cards */
+.bagstrip{display:grid;gap:0;margin-top:22px;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;transition:border-color .25s var(--ease)}
+.bagstrip:hover{border-color:var(--navy)}
+.bagstrip img{width:100%;height:200px;object-fit:cover;display:block}
+.bagstrip>div{padding:22px 24px}
+.bagstrip .kicker{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--grey);text-transform:uppercase}
+.bagstrip h3{font-size:clamp(22px,2vw,28px);margin-top:6px}
+.bagstrip p{margin-top:8px;font-size:15px;line-height:1.55;font-weight:500;color:var(--ink-2)}
+.bagstrip .bs-price{padding-top:0}
+.bagstrip .bs-price b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+.bagstrip .bs-price span{display:block;font-size:13.5px;color:var(--muted)}
+.bagstrip em{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-style:normal;font-size:14.5px;font-weight:700;color:var(--blue)}
+.bagstrip em svg{width:16px;height:16px}
+@media (min-width:760px){
+  .bagstrip{grid-template-columns:260px 1fr auto;align-items:center}
+  .bagstrip img{height:100%;min-height:170px}
+  .bagstrip .bs-price{padding:22px 32px 22px 0;text-align:right}
+}
+.dd-panel.dd-wide{width:580px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px}
+.dd-col small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 14px 6px}
+
+/* Page transitions: content fades between pages, header stays put. Browser-native, no script. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.18s ease-in both vt-out}
+::view-transition-new(root){animation:.32s cubic-bezier(.2,.7,.2,1) both vt-in}
+::view-transition-group(site-hdr){animation:none}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}
+@supports not (view-transition-name:none){main{animation:pg-in .35s ease-out both}}
+@keyframes pg-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}main{animation:none}}
+.site-hdr{view-transition-name:site-hdr}
+
+.ftr-call a{color:inherit;text-decoration:none}.ftr-call a:hover{color:#C9D3FF}.ftr-call .sep{width:1px;height:22px;background:rgba(255,255,255,.22);margin:0 6px}.copy .wrap>.tel:first-of-type{margin-left:auto}.copy .wrap>a+a{margin-left:10px}
+.f .ftr-call{bottom:22px;height:46px;gap:10px}.f .ftr-call small{font-size:10px;letter-spacing:.16em;color:#8E9AAB}.f .ftr-call b{font-size:15px;font-weight:700;letter-spacing:.01em}.f .ftr-call .sep{height:14px;margin:0 10px;background:rgba(255,255,255,.18)}@media (min-width:860px){.f .ftr-call{height:56px}.f .ftr-call b{font-size:16px}}
+.f .ftr-call{display:grid;grid-template-columns:auto auto;align-content:center;align-items:baseline;column-gap:14px;row-gap:3px}.f .ftr-call .sep{display:none}.f .ftr-call small{justify-self:end;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:#8E9AAB}.f .ftr-call b{font-size:15px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}@media (min-width:860px){.f .ftr-call b{font-size:15px}}
+.ftr-tels{margin-left:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0}.copy .ftr-tels a{color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.02em}.copy .ftr-tels small:not(:first-child){margin-left:24px}@media (max-width:759px){.ftr-tels{margin-left:0}}
+.f .ftr-brand{left:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)))}
+@media (max-width:759px){.ftr-tels{display:grid;grid-template-columns:auto 1fr;gap:6px 0}.copy .ftr-tels small:not(:first-child){margin-left:0}}

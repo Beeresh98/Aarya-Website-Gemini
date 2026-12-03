@@ -559,7 +559,7 @@
     [data-reveal]{opacity:1!important;transform:none!important}
     .media{transform:none!important}
   }
-</style>
+.dd-panel.dd-wide{width:580px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px}.dd-col small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 14px 6px}/* Page transitions: content fades between pages, header stays put. Browser-native, no script. */ @view-transition{navigation:auto} ::view-transition-old(root){animation:.18s ease-in both vt-out} ::view-transition-new(root){animation:.32s cubic-bezier(.2,.7,.2,1) both vt-in} ::view-transition-group(site-hdr){animation:none} @keyframes vt-out{to{opacity:0}} @keyframes vt-in{from{opacity:0;transform:translateY(10px)}} @supports not (view-transition-name:none){main{animation:pg-in .35s ease-out both}} @keyframes pg-in{from{opacity:0}} @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}main{animation:none}} #top{view-transition-name:site-hdr}.ftr-call a{color:inherit;text-decoration:none}.ftr-call a:hover{color:#C9D3FF}.ftr-call .sep{width:1px;height:22px;background:rgba(255,255,255,.22);margin:0 6px}.copy .wrap>.tel:first-of-type{margin-left:auto}.copy .wrap>a+a{margin-left:10px}.f .ftr-call{bottom:22px;height:46px;gap:10px}.f .ftr-call small{font-size:10px;letter-spacing:.16em;color:#8E9AAB}.f .ftr-call b{font-size:15px;font-weight:700;letter-spacing:.01em}.f .ftr-call .sep{height:14px;margin:0 10px;background:rgba(255,255,255,.18)}@media (min-width:860px){.f .ftr-call{height:56px}.f .ftr-call b{font-size:16px}}.f .ftr-call{display:grid;grid-template-columns:auto auto;align-content:center;align-items:baseline;column-gap:14px;row-gap:3px}.f .ftr-call .sep{display:none}.f .ftr-call small{justify-self:end;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:#8E9AAB}.f .ftr-call b{font-size:15px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums}@media (min-width:860px){.f .ftr-call b{font-size:15px}}.copy .regs{justify-content:flex-start;gap:6px 28px;padding-top:14px;padding-bottom:0;font-size:12px;color:#C4CCD8;font-weight:600;letter-spacing:.02em}.copy .regs small{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#8E9AAB;margin-right:8px}.copy .regs + .wrap{padding-top:10px}.ftr-tels{margin-left:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0}.copy .ftr-tels a{color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.02em}.copy .ftr-tels small:not(:first-child){margin-left:24px}@media (max-width:759px){.ftr-tels{margin-left:0}}.f .ftr-brand{left:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)))}@media (max-width:759px){.ftr-tels{display:grid;grid-template-columns:auto 1fr;gap:6px 0}.copy .ftr-tels small:not(:first-child){margin-left:0}}</style>
 </head>
 <body>
 
@@ -570,25 +570,26 @@
       <b>Aarya Plastopet<small>Film manufacturer</small></b>
     </a>
     <nav class="snav" aria-label="Main">
+      <a href="/about.html">About</a>
       <div class="dd">
-        <button type="button" aria-haspopup="true">Stretch film <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
-        <div class="dd-panel">
+        <button type="button" aria-haspopup="true">Products <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
+        <div class="dd-panel dd-wide">
+          <div class="dd-col"><small>Stretch film</small>
           <a href="/india/stretch-film.html"><b>Stretch film, India</b><span>GST billing, delivery to seven states</span></a>
           <a href="/export/stretch-film.html"><b>Stretch film, export</b><span>FOB / CIF, 20 ft and 40 ft containers</span></a>
-        </div>
-      </div>
-      <div class="dd">
-        <button type="button" aria-haspopup="true">Silage wrap <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
-        <div class="dd-panel">
+          </div>
+          <div class="dd-col"><small>Silage wrap</small>
           <a href="/india/silage-film.html"><b>REINLAND, India</b><span>For dairy farms and bale makers</span></a>
           <a href="/export/silage-film.html"><b>REINLAND, export</b><span>Full container loads, private label</span></a>
           <a href="/22-micron/" aria-current="page"><b>REINLAND 22 µ</b><span>Same film, more bales</span></a>
+          <a href="/india/silage-bag.html"><b>Silage bags, 50 kg</b><span>₹50 a bag, packets of 100</span></a>
+          </div>
         </div>
       </div>
-      <a href="/about.html">About</a>
       <a href="/#quality">Quality</a>
       <a href="/#export">Export</a>
-      <a href="/#contact">Contact</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#contact">Contact us</a>
     </nav>
     <div class="hdr-right">
       <div class="lang" id="lang">
@@ -605,7 +606,11 @@
   </div>
 </header>
 
-<nav class="sheet" aria-label="Mobile">
+<nav class="sheet" data-menu="v2" aria-label="Mobile">
+  <div class="grp">
+    <a href="/">Home</a>
+    <a href="/about.html">About us</a>
+  </div>
   <div class="grp">
     <span class="eyebrow">Stretch film</span>
     <a href="/india/stretch-film.html">For India <small>GST billing</small></a>
@@ -616,12 +621,12 @@
     <a href="/india/silage-film.html">For India <small>Dairy &amp; bale makers</small></a>
     <a href="/export/silage-film.html">For export <small>Container loads</small></a>
     <a href="#calc">REINLAND 22 µ <small>This page</small></a>
+    <a href="/india/silage-bag.html">Silage bags, 50 kg <small>₹50 a bag</small></a>
   </div>
   <div class="grp">
-    <a href="/">Home</a>
-    <a href="/about.html">About us</a>
     <a href="/#quality">Quality</a>
-    <a href="/#contact">Contact</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#contact">Contact us</a>
   </div>
 </nav>
 
@@ -790,8 +795,9 @@
       <div class="social"><a href="https://www.linkedin.com/company/aarya-plastopet/" target="_blank" rel="noopener" aria-label="Aarya Plastopet on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.12 1.43-2.12 2.9V21H9z"/></svg></a><a href="https://www.youtube.com/@AARYAPLASTOPET" target="_blank" rel="noopener" aria-label="Aarya Plastopet on YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12z"/></svg></a><a href="https://www.instagram.com/reinland_silage_wrap/" target="_blank" rel="noopener" aria-label="Aarya Plastopet on Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.indiamart.com/aarya-plastopet/" target="_blank" rel="noopener" aria-label="Aarya Plastopet on IndiaMART" title="IndiaMART"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.6-5h14.8L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg></a></div>
     </div>
     <div><h4>Stretch film</h4><a href="/india/stretch-film.html">For India</a><a href="/export/stretch-film.html">For export</a></div>
-    <div><h4>REINLAND silage wrap</h4><a href="/india/silage-film.html">For India</a><a href="/export/silage-film.html">For export</a><a href="/22-micron/">REINLAND 22 µ</a></div>
-    <div><h4>Company</h4><a href="/about.html">About us</a><a href="/india/">India overview</a><a href="/export/">Export overview</a><a href="/#contact">Contact</a></div>
+    <div><h4>REINLAND silage wrap</h4><a href="/india/silage-film.html">For India</a><a href="/export/silage-film.html">For export</a><a href="/22-micron/">REINLAND 22 µ</a><a href="/india/silage-bag.html">Silage bags, 50 kg</a></div>
+    <div><h4>Silage film by state</h4><a href="/india/silage-film-tamil-nadu.html">Tamil Nadu</a><a href="/india/silage-film-karnataka.html">Karnataka</a><a href="/india/silage-film-kerala.html">Kerala</a><a href="/india/silage-film-andhra-pradesh-telangana.html">Andhra Pradesh &amp; Telangana</a><a href="/india/silage-film-maharashtra.html">Maharashtra</a><a href="/india/silage-film-madhya-pradesh.html">Madhya Pradesh</a></div>
+    <div><h4>Company</h4><a href="/about.html">About us</a><a href="/blog/">Blog</a><a href="/india/">India overview</a><a href="/export/">Export overview</a><a href="/#contact">Contact</a></div>
   </div>
 </div>
 <footer>
@@ -801,10 +807,9 @@
   <svg viewBox="1060 0 940 150" preserveAspectRatio="none" style="flex:1"><rect x="1060" y="90" width="940" height="60" fill="#132A40"/><rect x="1060" y="32" width="940" height="41" fill="#9A978F"/></svg>
   <div class="f">
     <a class="ftr-brand" href="/"><img src="assets/aarya-white.png" alt="" width="56" height="56"><b>Aarya Plastopet</b></a>
-    <a class="ftr-call" href="tel:+917483643028"><small data-t="call">Call / WhatsApp</small><b>+91 74836 43028</b></a>
   </div>
 </footer>
-<div class="copy"><div class="wrap"><span>&copy; 2026 Aarya Plastopet. All rights reserved. <a href="/privacy-policy.html">Privacy</a></span><a class="tel" href="tel:+917483643028">+91 74836 43028</a><a href="mailto:info@aaryaplastopet.com">info@aaryaplastopet.com</a></div></div>
+<div class="copy"><div class="wrap regs"><span class="ftr-tels"><small>Call / WhatsApp</small><a href="tel:+917483643028">+91 74836 43028</a><small>Alternate</small><a href="tel:+917019893744">+91 70198 93744</a></span></div><div class="wrap"><span>&copy; 2026 Aarya Plastopet. All rights reserved. <a href="/privacy-policy.html">Privacy</a></span><a href="mailto:info@aaryaplastopet.com">info@aaryaplastopet.com</a></div></div>
 
 <div class="dock" id="dock"><a class="btn blue" href="#price"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#wa-ic"/></svg><span data-t="dock">Get a quote on WhatsApp</span></a></div>
 

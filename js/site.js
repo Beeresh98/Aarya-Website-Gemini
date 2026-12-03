@@ -79,6 +79,61 @@
     });
   });
 
+  // ---------- linked map: small card with delivery facts; on touch, first tap shows it, second tap opens the page ----------
+  const TIP = {
+    KA: ['Karnataka', '1–2 days · VRL Logistics'], KL: ['Kerala', '2–3 days · VRL Logistics'],
+    TN: ['Tamil Nadu', '1–2 days · MSS, from our Anthiyur godown'], AP: ['Andhra Pradesh', '3–4 days · VRL and Navata'],
+    TG: ['Telangana', '3–4 days · VRL and Navata'], MH: ['Maharashtra', '2–3 days · ACPL and VRL'],
+    MP: ['Madhya Pradesh', 'Through our distributor in Nagpur']
+  };
+  $$('.mapcard.st-links').forEach(card => {
+    const box = $('.mc-map', card), tip = $('.map-tip', card);
+    if (!box || !tip) return;
+    let cur = null, hideT;
+    const show = (code, link) => {
+      clearTimeout(hideT);
+      const dot = $('.stop[data-st="' + code + '"] .dot', card), d = TIP[code];
+      if (!dot || !d) return;
+      const r = dot.getBoundingClientRect(), b = box.getBoundingClientRect();
+      tip.innerHTML = '<b>' + d[0] + '</b><span>' + d[1] + '</span><a href="' + link.getAttribute('href') + '">View silage film →</a>';
+      const w = 115, x = Math.min(Math.max(r.left + r.width / 2 - b.left, w + 4), b.width - w - 4);
+      tip.style.left = x + 'px'; tip.style.top = (r.top - b.top) + 'px';
+      tip.hidden = false; requestAnimationFrame(() => tip.classList.add('on'));
+      cur = code;
+    };
+    const go = (ev, code, href) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      ev.preventDefault();
+      const svg = $('svg.map', card), dot = $('.stop[data-st="' + code + '"] .dot', card);
+      if (svg && dot) {
+        const s = svg.getBoundingClientRect(), r = dot.getBoundingClientRect();
+        svg.style.transformOrigin = (r.left + r.width / 2 - s.left) + 'px ' + (r.top + r.height / 2 - s.top) + 'px';
+      }
+      try { sessionStorage.setItem('st-arrive', '1'); } catch (e) {}
+      card.classList.add('zoom-out');
+      setTimeout(() => { location.href = href; }, 700);
+    };
+    const hide = () => { hideT = setTimeout(() => { tip.classList.remove('on'); cur = null; }, 180); };
+    $$('a.map-link', card).forEach(a => {
+      const el = a.querySelector('[data-st]'); if (!el) return;
+      const code = el.dataset.st;
+      if (canHover) {
+        a.addEventListener('pointerenter', () => show(code, a));
+        a.addEventListener('pointerleave', hide);
+        a.addEventListener('click', ev => go(ev, code, a.getAttribute('href')));
+      } else {
+        a.addEventListener('click', ev => { if (cur !== code) { ev.preventDefault(); show(code, a); } else go(ev, code, a.getAttribute('href')); });
+      }
+    });
+    tip.addEventListener('click', ev => { const l = ev.target.closest('a'); if (l && cur) go(ev, cur, l.getAttribute('href')); });
+    window.addEventListener('pageshow', () => card.classList.remove('zoom-out'));
+    tip.addEventListener('pointerenter', () => clearTimeout(hideT));
+    tip.addEventListener('pointerleave', hide);
+    if (!canHover) document.addEventListener('click', ev => {
+      if (cur && !card.contains(ev.target)) { tip.classList.remove('on'); cur = null; $$('.hot', card).forEach(e => e.classList.remove('hot')); }
+    });
+  });
+
   const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
 
   // ---------- segmented pills ----------
@@ -195,3 +250,11 @@
     form.consent.addEventListener('change', () => $('#consentRow').classList.remove('bad'));
   }
 })();
+
+// Questions: only one answer open at a time in each list.
+document.addEventListener('toggle', function (e) {
+  var d = e.target;
+  if (d.tagName !== 'DETAILS' || !d.open) return;
+  var box = d.closest('.faq') || d.parentElement;
+  box.querySelectorAll('details[open]').forEach(function (x) { if (x !== d) x.open = false; });
+}, true);
