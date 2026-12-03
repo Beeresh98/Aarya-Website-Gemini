@@ -343,3 +343,4 @@
 .bl-post .bl-meta{display:block}
 .bl-by{display:block}
 .st-updated{margin:6px 0 0;font-size:12.5px;color:var(--muted,#5b6472);letter-spacing:.01em}
+.st-rating .r-src{font-weight:400;color:#6B7684;font-size:13px}
