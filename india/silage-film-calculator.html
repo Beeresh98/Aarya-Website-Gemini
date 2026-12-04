@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/css/site.css?v=6cbd6786"><link rel="stylesheet" href="/css/state.css?v=ca43bd0a"><script src="/js/state.js?v=91bdeb61"></script><link rel="stylesheet" href="/css/calc.css?v=5"><script src="/js/calc.js?v=ae9dda5f" defer></script><script src="/js/baler.js?v=1" defer></script>
+<link rel="stylesheet" href="/css/site.css?v=6cbd6786"><link rel="stylesheet" href="/css/state.css?v=ca43bd0a"><script src="/js/state.js?v=91bdeb61"></script><link rel="stylesheet" href="/css/calc.css?v=5"><script src="/js/calc.js?v=a3497d0b" defer></script><script src="/js/baler.js?v=1" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -316,11 +316,11 @@
             <div data-from="qty">
               <h2 class="cx-h" tabindex="-1" id="q-qty" data-t="qQty">How much silage?</h2>
               <div class="cx-unit" role="radiogroup" aria-labelledby="q-qty">
-                <label><input type="radio" name="unit" value="q" checked><span data-t="unitQ">Quintal</span></label>
-                <label><input type="radio" name="unit" value="t"><span data-t="unitT">Ton</span></label>
+                <label><input type="radio" name="unit" value="q"><span data-t="unitQ">Quintal</span></label>
+                <label><input type="radio" name="unit" value="t" checked><span data-t="unitT">Ton</span></label>
               </div>
-              <div class="cx-stp big"><button type="button" data-d="-10" aria-label="−">−</button><input id="f-qty" type="number" name="qty" value="500" min="1" step="10" inputmode="decimal" aria-labelledby="q-qty"><button type="button" data-d="10" aria-label="+">+</button></div>
-              <div class="cx-quick" data-unit="q"><button type="button" data-set="qty:100">100</button><button type="button" data-set="qty:250">250</button><button type="button" data-set="qty:500">500</button><button type="button" data-set="qty:1000">1,000</button></div><div class="cx-quick" data-unit="t" hidden><button type="button" data-set="qty:10">10</button><button type="button" data-set="qty:25">25</button><button type="button" data-set="qty:50">50</button><button type="button" data-set="qty:100">100</button></div>
+              <div class="cx-stp big"><button type="button" data-d="-1" aria-label="−">−</button><input id="f-qty" type="number" name="qty" value="50" min="1" step="1" inputmode="decimal" aria-labelledby="q-qty"><button type="button" data-d="1" aria-label="+">+</button></div>
+              <div class="cx-quick" data-unit="q" hidden><button type="button" data-set="qty:100">100</button><button type="button" data-set="qty:250">250</button><button type="button" data-set="qty:500">500</button><button type="button" data-set="qty:1000">1,000</button></div><div class="cx-quick" data-unit="t"><button type="button" data-set="qty:10">10</button><button type="button" data-set="qty:25">25</button><button type="button" data-set="qty:50">50</button><button type="button" data-set="qty:100">100</button></div>
               <p class="cx-hint" data-o="qtyhint"></p>
               <button type="button" class="cx-link" data-use="bales" data-t="useBales">Count in bales instead</button>
             </div>

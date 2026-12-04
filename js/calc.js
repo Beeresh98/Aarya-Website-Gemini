@@ -71,7 +71,7 @@
   }
 
   /* ---------- amounts ---------- */
-  var curUnit = 'q', unit = function () { return curUnit; };
+  var curUnit = 't', unit = function () { return curUnit; };   // ton is the default
   var qtyKg = function () { return num('qty') * (unit() === 't' ? 1000 : 100); };
   function amount(kgTotal) {   // "500 quintal" or "50 ton", in the unit the farmer chose
     var u = unit(), v = kgTotal / (u === 't' ? 1000 : 100);
@@ -288,7 +288,7 @@
     if (!f || k === 'unit') return;
     if (f.length !== undefined && !f.tagName) setRadio(k, v); else f.value = v;
   });
-  if (params.get('unit') === 't') { var q0 = el.qty.value; setUnit('t'); el.qty.value = q0; }
+  if (params.get('unit') === 'q') { var q0 = el.qty.value; setUnit('q'); el.qty.value = q0; }
   if (params.has('bales') && !params.has('qty')) from = 'bales';
   var shared = params.has('mode');
 
