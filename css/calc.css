@@ -234,6 +234,27 @@
   .cx{min-height:calc(100vh - var(--hdr, 64px));min-height:calc(100svh - var(--hdr, 64px));border-radius:22px 22px 0 0;box-shadow:0 -1px 0 var(--line),0 -18px 40px -30px rgba(19,42,64,.35)}
   .cx-scr{min-height:0}
 }
+/* Phone: after the first question the calculator slides up from the bottom, like an app sheet */
+.cx-grip{display:none}
+.cx-dim{display:none}
+@media (max-width:639px){
+  .cx.cx-up{position:fixed;left:0;right:0;bottom:0;z-index:1001;min-height:0;max-height:calc(100vh - 44px);max-height:calc(100svh - 44px);
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:24px 24px 0 0;margin:0;
+    padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -24px 60px -20px rgba(15,23,42,.45);animation:cx-in .34s cubic-bezier(.2,.85,.25,1)}
+  .cx.cx-up.cx-out{animation:cx-gone .24s ease-in forwards}
+  .cx.cx-up .cx-main{padding-top:0}
+  .cx.cx-up .cx-grip{display:flex;justify-content:center;position:sticky;top:0;z-index:3;margin:0 -16px;padding:10px 0 6px;background:#fff;touch-action:none;cursor:grab}
+  .cx.cx-up .cx-grip i{width:44px;height:5px;border-radius:5px;background:#D5DAE3}
+  .cx.cx-up .cx-bar{position:sticky;top:21px;z-index:3;margin:0 -16px;padding:0 16px 6px;background:#fff}
+  .cx.cx-up .cx-scr{min-height:0}
+  .cx-hold{min-height:var(--cx-h, 520px);border-radius:22px 22px 0 0;background:#fff}
+  .cx-dim{display:block;position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.48);animation:cx-fade .3s ease}
+  .cx-dim.cx-out{animation:cx-fade .24s ease-in reverse forwards}
+  html.cx-lock,html.cx-lock body{overflow:hidden}
+}
+@keyframes cx-in{from{transform:translateY(100%)}to{transform:none}}
+@keyframes cx-gone{to{transform:translateY(100%)}}
+@keyframes cx-fade{from{opacity:0}to{opacity:1}}
 @media (max-width:380px){
   .cx-items img{height:84px}
   .cx-items b{font-size:36px}
@@ -242,9 +263,11 @@
   .cx-pin{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
+  .cx.cx-up,.cx.cx-up.cx-out,.cx-dim,.cx-dim.cx-out{animation:none}
   .cx-scr.fwd,.cx-scr.bwd{animation:none}
   .cx-prog i{transition:none}
 }
 /* Indian scripts: no letter-spacing or capitals, they break the joined letters */
 html:not([lang^="en"]) .cx-page .eyebrow,html:not([lang^="en"]) .cx-k,html:not([lang^="en"]) .cx-lab,html:not([lang^="en"]) .cx-brand small{letter-spacing:0;text-transform:none;font-size:13px}
 html:not([lang^="en"]) .cx-page h1,html:not([lang^="en"]) .cx-h{letter-spacing:0;line-height:1.35}
+.cx-kg{margin-bottom:20px}

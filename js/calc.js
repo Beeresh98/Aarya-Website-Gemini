@@ -110,7 +110,7 @@
       var boxes = Math.ceil(bales / perBoxN), rolls = Math.ceil(bales / perRollW);
       var cost = (boxes * kgBoxN + rolls * W.kgBox) * price * 1.18;   // tax included in the total, never shown separately
       out('cost').textContent = inr(cost);
-      out('per').textContent = t('perQ', { x: fmt(cost / (silage / 100)) }) + '  ·  ' + t('perBale', { x: fmt(cost / bales) });
+      out('per').textContent = (unit() === 't' ? t('perT', { x: fmt(cost / (silage / 1000)) }) : t('perQ', { x: fmt(cost / (silage / 100)) })) + '  ·  ' + t('perBale', { x: fmt(cost / bales) });
       out('boxes').textContent = fmt(boxes);
       out('boxesL').textContent = t(boxes === 1 ? 'boxes1' : 'boxesN', { w: N.w });
       out('rolls').textContent = fmt(rolls);
@@ -263,8 +263,13 @@
     cur = name; if (name === 'result' || name === 'mode') editing = false;
     form.setAttribute('data-at', name);
     progress();
-    if (push && history.pushState) try { history.pushState({ cx: name, mode: radio('mode') }, ''); } catch (x) {}
-    if (dir) {
+    if (push && history.pushState) try { history.pushState({ cx: name, mode: radio('mode') }, ''); depth = name === 'mode' ? 0 : depth + 1; } catch (x) {}
+    sheet(name !== 'mode');
+    if (dir && card.classList.contains('cx-up')) {
+      card.scrollTop = 0;
+      var h0 = $$('h2[tabindex]', s).filter(function (x) { return x.offsetParent; })[0];
+      if (h0) try { h0.focus({ preventScroll: true }); } catch (x) {}
+    } else if (dir) {
       var h = $$('h2[tabindex]', s).filter(function (x) { return x.offsetParent; })[0];
       if (h) try { h.focus({ preventScroll: true }); } catch (x) {}   // focus first: focusing after would stop the smooth scroll
       var top = card.getBoundingClientRect().top, hdr = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || 64;
@@ -272,13 +277,47 @@
         window.scrollTo({ top: scrollY + top - (innerWidth < 640 ? hdr : hdr + 12), behavior: still ? 'auto' : 'smooth' });
     }
   }
+  /* ---------- phone: the steps open in a sheet that slides up from the bottom ---------- */
+  var dim = null, hold = null, depth = 0;   // depth: steps pushed since the first screen
+  function closeSheet() { if (depth > 0 && history.go) history.go(-depth); else show('mode', 'back', true); }
+  function phone() { return innerWidth < 640; }
+  function sheet(on) {
+    var open = card.classList.contains('cx-up');
+    if (on && phone() && !open) {
+      hold = document.createElement('div'); hold.className = 'cx-hold';
+      hold.style.setProperty('--cx-h', card.offsetHeight + 'px');
+      card.parentNode.insertBefore(hold, card);
+      dim = document.createElement('div'); dim.className = 'cx-dim';
+      dim.addEventListener('click', closeSheet);
+      document.body.appendChild(dim);
+      card.classList.remove('cx-out'); card.classList.add('cx-up');
+      document.documentElement.classList.add('cx-lock');
+    } else if ((!on || !phone()) && open) {
+      var c = card, d = dim, hd = hold; dim = hold = null;
+      document.documentElement.classList.remove('cx-lock');
+      function done() { c.classList.remove('cx-up', 'cx-out'); c.style.transform = ''; if (d) d.remove(); if (hd) hd.remove(); }
+      if (still || !phone()) done();
+      else { c.classList.add('cx-out'); if (d) d.classList.add('cx-out'); setTimeout(done, 240); }
+    }
+  }
+  window.addEventListener('resize', function () { sheet(cur !== 'mode'); });
+  (function () {   // drag the grip down to close
+    var grip = $('.cx-grip', form), y0 = null, dy = 0;
+    if (!grip) return;
+    grip.addEventListener('touchstart', function (e) { y0 = e.touches[0].clientY; dy = 0; card.style.transition = 'none'; }, { passive: true });
+    grip.addEventListener('touchmove', function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); card.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
+    grip.addEventListener('touchend', function () {
+      if (y0 === null) return; y0 = null; card.style.transition = '';
+      if (dy > 90) { card.style.transform = ''; closeSheet(); } else card.style.transform = '';
+    });
+  })();
   var editing = false;   // came from a chip on the answer: Next goes straight back to the answer
   function next() { var f = flow(), i = f.indexOf(cur); if (i < f.length - 1) { calc(); show(editing ? 'result' : f[i + 1], 'fwd', true); } }
   function prev() { var f = flow(), i = f.indexOf(cur); editing = false; if (i > 0) show(f[i - 1], 'back', true); }
   window.addEventListener('popstate', function (e) {
     var st = e.state || {};
     if (st.mode) setRadio('mode', st.mode);
-    editing = false; show(st.cx || 'mode', 'back', false);
+    editing = false; depth = Math.max(0, depth - 1); if (!st.cx || st.cx === 'mode') depth = 0; show(st.cx || 'mode', 'back', false);
   });
 
   /* ---------- a link with answers opens on the answer ---------- */
@@ -296,7 +335,6 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); });
   form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); next(); } });
   form.addEventListener('click', function (e) {
-    if (e.target.name === 'kg' && cur === 'kg') { setTimeout(next, still ? 0 : 220); return; }   // one tap on a weight moves on, even the one already picked
     var b = e.target.closest('button');
     if (!b || !form.contains(b)) return;
     var nav = b.getAttribute('data-nav');
