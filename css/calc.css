@@ -201,7 +201,7 @@
 .fc-prose .st-head{margin-bottom:24px}
 .fc-prose ul{margin:0;padding-left:20px;display:grid;gap:10px;font-size:16px;line-height:1.6;color:var(--ink-2)}
 .fc-prose p{margin-top:20px;font-size:16px;line-height:1.6;color:var(--ink-2)}
-.fc-prose a{color:var(--blue-2)}
+.fc-prose a:not(.btn){color:var(--blue-2)}
 .fc-ghost{background:#fff}
 
 @media (min-width:640px){
@@ -233,6 +233,22 @@
   .cx-sec .wrap{padding-left:0;padding-right:0}
   .cx{min-height:calc(100vh - var(--hdr, 64px));min-height:calc(100svh - var(--hdr, 64px));border-radius:22px 22px 0 0;box-shadow:0 -1px 0 var(--line),0 -18px 40px -30px rgba(19,42,64,.35)}
   .cx-scr{min-height:0}
+  /* first screen: brand on top, then the two choices; no empty bar, no stretched blank card.
+     The moving baler stays hidden here: the section just below already shows the baler. */
+  .cx:not(.cx-up){min-height:0}
+  .cx:not(.cx-up) .cx-bar{display:none}
+  .cx:not(.cx-up) .cx-side{display:contents}
+  .cx:not(.cx-up) .cx-sidefig{display:none}
+  .cx:not(.cx-up) .cx-main{padding-bottom:28px}
+  .cx:not(.cx-up) .cx-brand{order:-1;margin:0 16px;padding:16px 0 12px}
+  .cx:not(.cx-up) .cx-main{padding-top:4px}
+  /* top line gets the full width: the language button moves up beside the breadcrumb (its last item, the page name, is the h1 anyway) */
+  .cx-hero .wrap{position:relative}
+  .cx-hero .crumbs span:nth-last-of-type(-n+2){display:none}
+  .cx-hero .crumbs{padding-right:120px}
+  .cx-lang{position:absolute;top:16px;right:var(--gut)}
+  .cx-lang summary{padding:6px 10px}
+  .cx-page .cx-hero .eyebrow{font-size:12px;text-wrap:balance}
 }
 /* Phone: after the first question the calculator slides up from the bottom, like an app sheet */
 .cx-grip{display:none}

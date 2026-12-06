@@ -79,7 +79,7 @@
     });
   });
 
-  // ---------- linked map: small card with delivery facts; on touch, first tap shows it, second tap opens the page ----------
+  // ---------- linked map: small card with delivery facts on hover; a click or a tap opens the state page ----------
   const TIP = {
     KA: ['Karnataka', '1–2 days · VRL Logistics'], KL: ['Kerala', '2–3 days · VRL Logistics'],
     TN: ['Tamil Nadu', '1–2 days · MSS, from our Anthiyur godown'], AP: ['Andhra Pradesh', '3–4 days · VRL and Navata'],
@@ -122,7 +122,7 @@
         a.addEventListener('pointerleave', hide);
         a.addEventListener('click', ev => go(ev, code, a.getAttribute('href')));
       } else {
-        a.addEventListener('click', ev => { if (cur !== code) { ev.preventDefault(); show(code, a); } else go(ev, code, a.getAttribute('href')); });
+        a.addEventListener('click', ev => go(ev, code, a.getAttribute('href')));   // phone: one tap opens the state page
       }
     });
     tip.addEventListener('click', ev => { const l = ev.target.closest('a'); if (l && cur) go(ev, cur, l.getAttribute('href')); });
