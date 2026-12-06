@@ -229,12 +229,43 @@
       return cv;
     });
   }
+  /* Phone: many phone browsers (above all the ones inside WhatsApp, Instagram and Facebook) quietly block a direct
+     download, so on a touch screen the picture opens on top of the page instead: a Share/Save button where the
+     phone allows it, and "press and hold" to save, which works everywhere. */
+  function touch() { return window.matchMedia && matchMedia('(pointer: coarse)').matches; }
+  var photo = null;
+  function closePhoto() { if (photo) { photo.hidden = true; document.documentElement.classList.remove('cx-photo-open'); } }
+  function showPhoto(cv, blob, name) {
+    if (!photo) {
+      photo = document.createElement('div'); photo.className = 'cx-photo'; photo.setAttribute('role', 'dialog'); photo.setAttribute('aria-modal', 'true');
+      photo.innerHTML = '<div class="cx-photo-in"><button type="button" class="cx-photo-x"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+        '<img alt=""><button type="button" class="cx-photo-share"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V3M6 6.5 10 2.5l4 4M4 11v5.5h12V11"/></svg><span></span></button><p class="cx-photo-hint"></p></div>';
+      document.body.appendChild(photo);
+      photo.addEventListener('click', function (e) { if (e.target === photo || e.target.closest('.cx-photo-x')) closePhoto(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePhoto(); });
+    }
+    var file = null;
+    try { file = new File([blob], name, { type: 'image/png' }); } catch (x) {}
+    var canShare = !!(file && navigator.canShare && navigator.share && navigator.canShare({ files: [file] }));
+    var img = $('img', photo), sh = $('.cx-photo-share', photo);
+    img.src = cv.toDataURL('image/png');   // a data address, not a blob one: in-app browsers can save it on press and hold
+    img.alt = 'Aarya Plastopet · REINLAND silage film';
+    photo.setAttribute('aria-label', t('download'));
+    $('.cx-photo-x', photo).setAttribute('aria-label', t('close'));
+    $('span', sh).textContent = t('shareSave');
+    $('.cx-photo-hint', photo).textContent = t('holdSave');
+    sh.hidden = !canShare;
+    sh.onclick = function () { navigator.share({ files: [file], title: 'Aarya Plastopet' }).catch(function () {}); };
+    photo.hidden = false; document.documentElement.classList.add('cx-photo-open');
+    try { (canShare ? sh : $('.cx-photo-x', photo)).focus({ preventScroll: true }); } catch (x) {}
+  }
   function download(btn) {
     btn.disabled = true;
     drawPicture().then(function (cv) {
       var name = 'aarya-silage-film-' + (last.mode === 'need' ? (from === 'qty' ? amount(last.silage).replace(/[^0-9a-z.]+/gi, '-') : last.bales + '-bales') : last.bales + '-bales') + '.png';
       name = name.replace(/-+/g, '-').replace(/-\.png$/, '.png');
       cv.toBlob(function (blob) {
+        if (touch()) { showPhoto(cv, blob, name); btn.disabled = false; return; }
         var a = document.createElement('a'), url = URL.createObjectURL(blob);
         a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 4000);

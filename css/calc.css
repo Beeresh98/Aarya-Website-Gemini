@@ -287,3 +287,18 @@
 html:not([lang^="en"]) .cx-page .eyebrow,html:not([lang^="en"]) .cx-k,html:not([lang^="en"]) .cx-lab,html:not([lang^="en"]) .cx-brand small{letter-spacing:0;text-transform:none;font-size:13px}
 html:not([lang^="en"]) .cx-page h1,html:not([lang^="en"]) .cx-h{letter-spacing:0;line-height:1.35}
 .cx-kg{margin-bottom:20px}
+
+/* phone: the answer picture opens on top of the page, to share or press-and-hold to save */
+.cx-photo{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:cx-fade .2s ease}
+.cx-photo[hidden]{display:none}
+.cx-photo-in{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;max-width:420px;max-height:100%}
+.cx-photo-in img{display:block;width:100%;height:auto;max-height:calc(100svh - 190px);object-fit:contain;border-radius:18px;background:#fff;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);
+  -webkit-touch-callout:default;user-select:auto}
+.cx-photo-x{position:absolute;top:-6px;right:-6px;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--navy);
+  box-shadow:0 6px 18px -6px rgba(0,0,0,.5);cursor:pointer}
+.cx-photo-x svg{width:20px;height:20px}
+.cx-photo-share{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border:0;border-radius:16px;background:var(--blue);color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.cx-photo-share[hidden]{display:none}
+.cx-photo-share svg{width:20px;height:20px}
+.cx-photo-hint{margin:0;text-align:center;font-size:15px;line-height:1.45;font-weight:600;color:#fff}
+html.cx-photo-open,html.cx-photo-open body{overflow:hidden}
